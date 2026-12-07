@@ -200,3 +200,44 @@ body>.site-footer.footer-simple{border:0;border-top:1px solid #ffffff20;box-shad
 .offers .offer-brand img{width:146px;height:38px;max-height:38px;max-width:85%}
 .offers .offer-brand h3{text-align:center;line-height:14px;letter-spacing:.3px}
 .offers .offer[data-provider="ivibet"] .offer-brand img{width:154px;height:40px;max-height:40px}
+
+/* Public site footer */
+body > .site-footer.footer-panel {
+  margin-bottom: 0;
+  padding: 18px 0 24px;
+  border: 0;
+  border-top: 1px solid #ffffff20;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.footer-panel-main, .footer-panel-legal {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+.footer-panel .footer-panel-brand { gap: 7px; color: #eee8dd; font-size: 15px; }
+.footer-panel .footer-panel-brand img { width: 28px; height: 28px; flex: 0 0 28px; }
+.footer-panel .footer-socials { margin: 0; gap: 16px; }
+.footer-panel .footer-socials a {
+  min-height: 36px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #ded5c7;
+  font-size: 12px;
+}
+.footer-panel a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.footer-panel-legal { margin-top: 8px; color: #b7afa2; font-size: 11px; line-height: 1.65; }
+.footer-panel-legal a { color: #d3c7b5; }
+.footer-panel-legal p, .footer-panel .footer-copyright { margin: 0; }
+.footer-panel .footer-copyright { margin-top: 7px; padding: 0; border: 0; color: #a9a092; font-size: 11px; }
+.footer-panel a:focus-visible { outline: 2px solid #d3c7b5; outline-offset: 3px; }
+@media (max-width: 540px) {
+  body > .site-footer.footer-panel { margin-inline: 16px; }
+  .footer-panel-main, .footer-panel-legal { align-items: flex-start; }
+}

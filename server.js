@@ -21,7 +21,7 @@ app.get('/index.html', (req,res) => res.redirect(301,'/'));
 app.get('/', (req,res) => res.sendFile(path.join(__dirname,'index.html')));
 app.get(['/stake','/stake.html'], (req,res) => res.sendFile(path.join(__dirname,'stake.html')));
 app.get(['/stake/','/leaderboard.html','/leaderboard'], (req,res) => res.redirect(302,'/stake'));
-app.get(['/giveaway.html','/giveaway'], (req,res) => res.sendFile(path.join(__dirname,'giveaway.html')));
+app.get(['/giveaway','/giveaway/'], (req,res) => res.redirect(302,'/'));
 app.get(['/giveaway-admin','/giveaway-admin.html'], (req,res) => {res.set('Cache-Control','no-store');res.set('X-Robots-Tag','noindex');res.sendFile(path.join(__dirname,'giveaway-admin.html'));});
 app.get('/giveaway.js', (req,res) => res.sendFile(path.join(__dirname,'giveaway.js')));
 app.get('/giveaway-admin.js', (req,res) => res.sendFile(path.join(__dirname,'giveaway-admin.js')));
@@ -30,7 +30,7 @@ app.get('/site.js', (req,res) => res.sendFile(path.join(__dirname,'site.js')));
 app.get('/styles.css', (req,res) => res.sendFile(path.join(__dirname,'styles.css')));
 for (const dir of ['assets','favicon','uploads']) app.use('/'+dir,express.static(path.join(__dirname,dir),{dotfiles:'deny',index:false}));
 // Casino pages reuse the current homepage cards, keeping offers in one place.
-const casinoSlugs = ['gambid','moon','stakeprix','lollyspins','shakebet','pubs','wildroll','flush','ivibet','duelbits','thunderpick','duel','ritzo'];
+const casinoSlugs = ['gambid','stakeprix','lollyspins','shakebet','wildroll','flush','duelbits','thunderpick','duel'];
 for (const slug of casinoSlugs) {
   app.get(['/'+slug+'/', '/'+slug+'.html'], (req,res) => res.redirect(302,'/'+slug));
   app.get('/'+slug, (req,res,next) => {
