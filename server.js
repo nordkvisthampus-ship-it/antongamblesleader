@@ -30,12 +30,12 @@ app.get('/site.js', (req,res) => res.sendFile(path.join(__dirname,'site.js')));
 app.get('/styles.css', (req,res) => res.sendFile(path.join(__dirname,'styles.css')));
 for (const dir of ['assets','favicon','uploads']) app.use('/'+dir,express.static(path.join(__dirname,dir),{dotfiles:'deny',index:false}));
 // Casino pages reuse the current homepage cards, keeping offers in one place.
-const casinoSlugs = ['gambid','stakeprix','lollyspins','shakebet','wildroll','flush','duelbits','thunderpick','duel'];
+const casinoSlugs = ['gambid','stakeprix','lollyspins','shakebet','wildroll','flush','duelbits','thunderpick', 'duel', 'spartibet', 'infernos'];
 for (const slug of casinoSlugs) {
   app.get(['/'+slug+'/', '/'+slug+'.html'], (req,res) => res.redirect(302,'/'+slug));
   app.get('/'+slug, (req,res,next) => {
     const home = fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
-    const cards = [...home.matchAll(/<div class="floating-slot"[^>]*><article\b[^>]*data-provider="([^"]+)"[\s\S]*?<\/article><\/div>/g)];
+    const cards = [...home.matchAll(/<div class="floating-slot"[^>]*>\s*<article\b[^>]*data-provider="([^"]+)"[\s\S]*?<\/article>\s*<\/div>/g)];
     const card = cards.find(match => match[1] === slug);
     if (!card) return next();
     const name = card[0].match(/data-name="([^"]+)"/)[1];
