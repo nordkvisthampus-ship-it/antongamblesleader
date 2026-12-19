@@ -338,21 +338,21 @@ body.v2 .offers .stat-main{flex:1 1 auto}
 body.v2 .offers .stat-main>strong{font-size:34px;font-weight:700;letter-spacing:-1.2px;line-height:1;
  color:color-mix(in srgb,var(--brand) 42%,#fff6ea);text-shadow:0 0 26px color-mix(in srgb,var(--brand) 30%,transparent)}
 body.v2 .offers .stat:not(.stat-main){align-items:flex-end;text-align:right;padding-left:16px;border-left:1px solid var(--v2-line)}
-body.v2 .offers .offer[data-provider="duel"] .stat-main,
-body.v2 .offers .offer[data-provider="gambid"] .stat-main{flex-basis:100%}
-body.v2 .offers .offer[data-provider="duel"] .stat-main>strong{font-size:30px}
-body.v2 .offers .offer[data-provider="duel"] .stat:not(.stat-main){flex:1;align-items:flex-start;text-align:left;padding-left:0;border-left:0}
-body.v2 .offers .offer[data-provider="duel"] .stat:not(.stat-main)+.stat{padding-left:16px;border-left:1px solid var(--v2-line)}
-body.v2 .offers .offer-benefits{gap:6px;font-size:13px;line-height:1.45;color:#d2cbc0}
+/* Every card is one main number + one side stat on a single line, so all cards are the same height. */
+body.v2 .offers .stat>strong{white-space:nowrap}
+body.v2 .offers .offer[data-provider="gambid"] .offer-stats{gap:14px 18px}
+/* Extra selling points only show on the casino's own page. */
+body.v2 .offers .offer-benefits{display:none}
+body.v2 .casino-single .offer-benefits{display:grid;gap:6px;font-size:13px;line-height:1.45;color:#d2cbc0}
 body.v2 .offers .offer-benefits li:before{font-weight:700}
+/* Bonus code: the code itself is the copy button. Negative margin keeps the tap area big without adding height. */
+body.v2 .code-inline{display:inline-flex;align-items:center;gap:8px;margin:-10px -8px;padding:10px 8px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-shadow:inherit;touch-action:manipulation}
+body.v2 .code-inline>span{font-size:16px;font-weight:400;letter-spacing:0;color:color-mix(in srgb,var(--brand) 60%,#ddd);transition:color .15s}
+body.v2 .code-inline:hover>span{color:#fff}
+body.v2 .code-inline:focus-visible{outline-offset:-2px}
 
 /* Actions */
 body.v2 .offers .offer-bottom{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding:0 18px 18px;transform:none}
-body.v2 .offers .offer-bottom .copy-code{height:auto;min-height:40px;padding:8px 12px;border:1px dashed color-mix(in srgb,var(--brand) 45%,transparent);border-radius:10px;
- background:color-mix(in srgb,var(--brand) 6%,#0c0d0f99);color:#b5ada1;font-size:11px;letter-spacing:.8px;transition:border-color .18s,background .18s}
-body.v2 .offers .offer-bottom .copy-code b{font-size:13px;letter-spacing:1px;color:color-mix(in srgb,var(--brand) 55%,#fff4e4)}
-body.v2 .offers .offer-bottom .copy-code>span:last-child{font-size:15px;color:color-mix(in srgb,var(--brand) 60%,#ddd)}
-body.v2 .offers .offer-bottom .copy-code:hover{border-style:solid;background:color-mix(in srgb,var(--brand) 12%,#0c0d0f99)}
 body.v2 .offers .offer-bottom .claim{height:auto;min-height:48px;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:700;letter-spacing:.1px;color:#121417;
  background:linear-gradient(115deg,color-mix(in srgb,var(--brand) 82%,#fff6ea),color-mix(in srgb,var(--brand-secondary,var(--brand)) 78%,#f4e8d4));
  border:1px solid color-mix(in srgb,var(--brand) 60%,#fff);
@@ -371,11 +371,12 @@ body.v2 .offers .offer-bottom .claim:hover>span:last-child{transform:translate(2
 @media(prefers-reduced-motion:no-preference){
  body.v2 .floating-slot{animation:v2-float 8s ease-in-out infinite;animation-delay:var(--delay,0s)}
  @keyframes v2-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
- body.v2 .offers>.floating-slot{opacity:0;animation:v2-in .6s cubic-bezier(.2,.7,.3,1) forwards,v2-float 8s ease-in-out .6s infinite}
- body.v2 .offers>.floating-slot:nth-child(2){animation-delay:.05s,.65s}body.v2 .offers>.floating-slot:nth-child(3){animation-delay:.1s,.7s}
- body.v2 .offers>.floating-slot:nth-child(4){animation-delay:.15s,.75s}body.v2 .offers>.floating-slot:nth-child(5){animation-delay:.2s,.8s}
- body.v2 .offers>.floating-slot:nth-child(6){animation-delay:.25s,.85s}body.v2 .offers>.floating-slot:nth-child(n+7){animation-delay:.3s,.9s}
- body.v2 .offers>.floating-slot:hover,body.v2 .offers>.floating-slot:focus-within{animation-play-state:running,paused}
+ body.v2 .offers>.floating-slot{opacity:0;animation:v2-in .6s cubic-bezier(.2,.7,.3,1) forwards,v2-float 8s ease-in-out .9s infinite}
+ /* Cards enter one by one but float in sync, so rows always stay level. */
+ body.v2 .offers>.floating-slot:nth-child(2){animation-delay:.05s,.9s}body.v2 .offers>.floating-slot:nth-child(3){animation-delay:.1s,.9s}
+ body.v2 .offers>.floating-slot:nth-child(4){animation-delay:.15s,.9s}body.v2 .offers>.floating-slot:nth-child(5){animation-delay:.2s,.9s}
+ body.v2 .offers>.floating-slot:nth-child(6){animation-delay:.25s,.9s}body.v2 .offers>.floating-slot:nth-child(n+7){animation-delay:.3s,.9s}
+ body.v2 .offers>.floating-slot:hover,body.v2 .offers>.floating-slot:focus-within{animation-play-state:running}
  @keyframes v2-in{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
 }
 @media(prefers-reduced-motion:reduce){body.v2 .offers>.floating-slot{opacity:1;animation:none!important}body.v2 .title-mark{animation:none}}
@@ -403,10 +404,11 @@ body.v2 .casino-landing .page-title{justify-content:center;align-items:center;ma
 body.v2 .casino-landing .page-title h1{font-size:clamp(36px,5vw,56px)}
 body.v2 .casino-back{display:inline-flex;align-items:center;margin-bottom:16px;padding:7px 14px;border:1px solid #ffffff1c;border-radius:999px;font-size:13px;color:#d9cfbf}
 body.v2 .casino-back:hover{text-decoration:none;color:#fff;border-color:#e8cc9c66}
-body.v2 .casino-single{grid-template-columns:minmax(0,1fr);max-width:380px}
+body.v2 .offers.casino-single{grid-template-columns:minmax(0,1fr);max-width:380px}
 
 /* Responsive */
-@media(max-width:980px){body.v2 .offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1140px){body.v2 .offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){body.v2 .offers{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){body.v2 .hero{grid-template-columns:minmax(0,1fr)}
  body.v2 .hero-stats>div:first-child{padding-left:0}}
 @media(max-width:760px){body.v2>header{min-height:64px;padding:10px 10px 10px 12px;gap:8px;margin-top:10px;border-radius:18px}
@@ -422,7 +424,8 @@ body.v2 .casino-single{grid-template-columns:minmax(0,1fr);max-width:380px}
  body.v2 .header-cta{min-height:38px;padding:8px 12px}}
 body.v2 .header-cta{white-space:nowrap}
 @media(max-width:440px){body.v2 .header-cta{width:42px;padding:0;justify-content:center}body.v2 .header-cta span{display:none}}
-@media(max-width:360px){body.v2 .hero-stats>div{padding:2px 10px}}
+@media(max-width:400px){body.v2 .offers .stat-main>strong{font-size:29px}body.v2 .offers .offer-stats{column-gap:10px}body.v2 .offers .stat:not(.stat-main){padding-left:12px}}
+@media(max-width:360px){body.v2 .hero-stats>div{padding:2px 10px}body.v2 .offers .stat-main>strong{font-size:22px;letter-spacing:-.8px}body.v2 .offers .stat:not(.stat-main)>strong{font-size:17px;line-height:22px}body.v2 .code-inline{gap:5px;line-height:inherit}body.v2 .code-inline>span{font-size:13px}}
 
 
 /* Stake page in the v2 style */
